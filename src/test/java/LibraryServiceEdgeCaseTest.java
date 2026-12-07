@@ -21,7 +21,7 @@ class LibraryServiceEdgeCaseTest {
     @Test
     void issueBookWithZeroCopiesThrowsNoCopiesAvailable() {
         service.addBook("B002", "Refactoring", 0);
-        assertThrows(NoCopiesAvailableException.class, () -> service.issueBook("B001"));
+        assertThrows(NoCopiesAvailableException.class, () -> service.issueBook("B002"));
     }
 
     @Test
