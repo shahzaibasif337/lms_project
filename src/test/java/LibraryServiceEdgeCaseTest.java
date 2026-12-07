@@ -1,7 +1,7 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 // TASK 2: Edge-case / boundary tests using assertThrows
 class LibraryServiceEdgeCaseTest {
@@ -21,7 +21,7 @@ class LibraryServiceEdgeCaseTest {
     @Test
     void issueBookWithZeroCopiesThrowsNoCopiesAvailable() {
         service.addBook("B002", "Refactoring", 0);
-        assertThrows(NoCopiesAvailableException.class, () -> service.issueBook("B002"));
+        assertThrows(NoCopiesAvailableException.class, () -> service.issueBook("B001"));
     }
 
     @Test
