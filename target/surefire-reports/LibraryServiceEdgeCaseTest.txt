@@ -1,4 +1,21 @@
 -------------------------------------------------------------------------------
 Test set: LibraryServiceEdgeCaseTest
 -------------------------------------------------------------------------------
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in LibraryServiceEdgeCaseTest
+Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.224 s <<< FAILURE! -- in LibraryServiceEdgeCaseTest
+LibraryServiceEdgeCaseTest.issueBookWithZeroCopiesThrowsNoCopiesAvailable -- Time elapsed: 0.098 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <NoCopiesAvailableException> but was: <BookNotFoundException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at LibraryServiceEdgeCaseTest.issueBookWithZeroCopiesThrowsNoCopiesAvailable(LibraryServiceEdgeCaseTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: BookNotFoundException: Book not found: B001
+	at LibraryService.findBook(LibraryService.java:46)
+	at LibraryService.issueBook(LibraryService.java:26)
+	at LibraryServiceEdgeCaseTest.lambda$1(LibraryServiceEdgeCaseTest.java:24)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+

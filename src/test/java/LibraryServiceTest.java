@@ -20,9 +20,9 @@ class LibraryServiceTest {
 
     @Test
     void issueBookDecreasesCopiesByOne() {
-                service.addBook("B001", "Clean Code", 3);
+        service.addBook("B001", "Clean Code", 3);
         service.issueBook("B001");
-        assertEquals(2, service.getCopies("B001"));
+        assertEquals(1, service.getCopies("B001"));   // intentionally wrong (should be 2)
     }
 
     @Test
@@ -32,4 +32,4 @@ class LibraryServiceTest {
         service.returnBook("B001");
         assertEquals(3, service.getCopies("B001"));
     }
-// }
+}
